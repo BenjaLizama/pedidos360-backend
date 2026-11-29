@@ -200,6 +200,12 @@ echo -e " Errores HTTP Directos              : ${RED}${FAILED_REQUESTS}${NC}"
 echo -e " Stock Final en Catalog             : ${CYAN}${STOCK_FINAL}${NC}"
 echo -e " Mensajes Acumulados en DLQ Real    : ${CYAN}${MESSAGES_IN_DLQ}${NC} (Esperados >= ${EXPECTED_DLQ_TOTAL})"
 echo -e "${YELLOW}----------------------------------------------------${NC}"
+KAFKA_DLT_MESSAGES=$(docker exec pedidos360-kafka-1 kafka-run-class kafka.tools.GetOffsetShell \
+  --broker-list localhost:29092 \
+  --topic orders.accepted-dlt 2>/dev/null | awk -F':' '{sum += $3} END {print sum+0}')
+
+echo -e " Mensajes Acumulados en Kafka DLT   : ${CYAN}${KAFKA_DLT_MESSAGES}${NC} (Esperados >= ${DLQ_STOCK_TRIGGERS})"
+
 
 rm -f "$RESULTS_FILE"
 
