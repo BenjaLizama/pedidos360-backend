@@ -74,6 +74,7 @@ services:
   kafka-1:
     image: confluentinc/cp-kafka:7.5.0
     container_name: pedidos360-kafka-1
+    restart: on-failure
     depends_on:
       zookeeper-1:
         condition: service_healthy
@@ -138,6 +139,7 @@ services:
   kafka-2:
     image: confluentinc/cp-kafka:7.5.0
     container_name: pedidos360-kafka-2
+    restart: on-failure
     depends_on:
       zookeeper-1:
         condition: service_healthy
@@ -202,6 +204,7 @@ services:
   kafka-3:
     image: confluentinc/cp-kafka:7.5.0
     container_name: pedidos360-kafka-3
+    restart: on-failure
     depends_on:
       zookeeper-1:
         condition: service_healthy
@@ -566,6 +569,7 @@ services:
 
       KAFKA_BOOTSTRAP_SERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
+      APP_KAFKA_SENSOR_CONCURRENCY: "5"
 
     ports:
       - "${ORDERS_HOST_PORT:-8082}:8082"
@@ -680,8 +684,8 @@ services:
       SERVER_PORT: "8084"
       KAFKA_BOOTSTRAP_SERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${JWT_ISSUER_URI:-http://keycloak:8080/realms/pedidos360}
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: ${JWT_SET_URI:-http://keycloak:8080/realms/pedidos360/protocol/openid-connect/certs}
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8080/realms/pedidos360
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/pedidos360/protocol/openid-connect/certs
       JWT_ROLES_CLAIM: ${JWT_ROLES_CLAIM:-realm_access.roles}
       JWT_ROLES_PREFIX: ${JWT_ROLES_PREFIX:-ROLE_}
     ports:
