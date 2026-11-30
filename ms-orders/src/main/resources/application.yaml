@@ -23,18 +23,20 @@ spring:
         prefetch: 1 # Distribución equitativa de carga (Fair Dispatch)
 
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
-
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka-1:29092,kafka-2:29092,kafka-3:29092}
     producer:
+      client-id: ms-orders-producer
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
-
-    consumer:
-      group-id: analytics-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-
+      acks: all
+      retries: 3
+      batch-size: 32768
+      linger-ms: 10
+      buffer-memory: 67108864
+      compression-type: lz4
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
   jpa:
     hibernate:
       ddl-auto: update
