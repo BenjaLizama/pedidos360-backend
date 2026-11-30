@@ -1,6 +1,6 @@
 package cl.pedidos360.ms_orders.consumer;
 
-import cl.pedidos360.ms_orders.config.KafkaLoadTestTopicConfig;
+import cl.pedidos360.ms_orders.config.KafkaTopicConfig;
 import cl.pedidos360.ms_orders.dto.events.SensorEventDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,7 +22,7 @@ public class SlowConsumerTest {
     private final AtomicLong processedCount = new AtomicLong(0);
 
     @KafkaListener(
-            topics = KafkaLoadTestTopicConfig.SENSOR_TOPIC,
+            topics = KafkaTopicConfig.SENSOR_TOPIC,
             groupId = "analytics-group",
             concurrency = "${app.kafka.sensor-concurrency:1}"
     )

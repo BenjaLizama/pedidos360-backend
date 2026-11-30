@@ -10,6 +10,7 @@ import org.springframework.kafka.config.TopicBuilder;
 public class KafkaTopicConfig {
 
     public static final String ORDERS_ACCEPTED_TOPIC = "orders.accepted";
+    public static final String SENSOR_TOPIC = "sensor-topic";
 
     @Bean
     public NewTopic ordersAcceptedTopic() {
@@ -18,13 +19,15 @@ public class KafkaTopicConfig {
                 .replicas(3)
                 .build();
     }
+
     @Bean
     public NewTopic sensorTopic() {
-        return TopicBuilder.name("sensor-topic")
+        return TopicBuilder.name(SENSOR_TOPIC)
                 .partitions(5)
                 .replicas(3)
-                .config(TopicConfig.RETENTION_MS_CONFIG, "3600000")      // 1 hora
-                .config(TopicConfig.RETENTION_BYTES_CONFIG, "104857600") // 100 MB
+                .config(TopicConfig.RETENTION_MS_CONFIG, "3600000")       // 1 hora
+                .config(TopicConfig.RETENTION_BYTES_CONFIG, "104857600")  // 100 MB
+                .config(TopicConfig.CLEANUP_POLICY_CONFIG, TopicConfig.CLEANUP_POLICY_DELETE)
                 .build();
     }
 }

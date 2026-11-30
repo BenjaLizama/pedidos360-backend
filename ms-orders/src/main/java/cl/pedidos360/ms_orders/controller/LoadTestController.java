@@ -1,6 +1,6 @@
 package cl.pedidos360.ms_orders.controller;
 
-import cl.pedidos360.ms_orders.config.KafkaLoadTestTopicConfig;
+import cl.pedidos360.ms_orders.config.KafkaTopicConfig;
 import cl.pedidos360.ms_orders.dto.events.SensorEventDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,7 +41,7 @@ public class LoadTestController {
 
             try {
                 String jsonPayload = objectMapper.writeValueAsString(event);
-                kafkaTemplate.send(KafkaLoadTestTopicConfig.SENSOR_TOPIC, sensorId, jsonPayload);
+                kafkaTemplate.send(KafkaTopicConfig.SENSOR_TOPIC, sensorId, jsonPayload);
             } catch (JacksonException e) {
                 throw new IllegalStateException("Error serializando SensorEventDTO", e);
             }
