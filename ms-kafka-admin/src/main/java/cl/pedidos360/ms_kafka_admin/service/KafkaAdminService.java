@@ -143,8 +143,9 @@ public class KafkaAdminService {
 
     public List<String> listConsumerGroups() {
         try {
-            return adminClient.listConsumerGroups().all().get().stream()
-                    .map(ConsumerGroupListing::groupId)
+            return adminClient.listGroups(ListGroupsOptions.forConsumerGroups())
+                    .all().get().stream()
+                    .map(GroupListing::groupId)
                     .sorted()
                     .toList();
         } catch (InterruptedException e) {
@@ -174,7 +175,7 @@ public class KafkaAdminService {
 
             return new ConsumerGroupDetailResponse(
                     desc.groupId(),
-                    desc.state().toString(),
+                    desc.groupState().toString(),
                     desc.coordinator() != null ? desc.coordinator().host() + ":" + desc.coordinator().port() : "N/A",
                     members.size(),
                     members
