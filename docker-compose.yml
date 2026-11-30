@@ -89,18 +89,45 @@ services:
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-1:29092,PLAINTEXT_HOST://localhost:9092
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      # ==================================================
+      # REPLICACIÓN Y DURABILIDAD
+      # ==================================================
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
-      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
-      KAFKA_LOG_RETENTION_HOURS: 0
-      KAFKA_LOG_RETENTION_MINUTES: 5
-      KAFKA_LOG_RETENTION_BYTES: 52428800
-      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 60000
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+
+      # ==================================================
+      # CONFIGURACIÓN DE PARTICIONES
+      # ==================================================
+      KAFKA_NUM_PARTITIONS: 3
+
+      # ==================================================
+      # POLÍTICAS DE RETENCIÓN
+      # ==================================================
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_RETENTION_BYTES: 536870912
+      KAFKA_LOG_SEGMENT_BYTES: 134217728
+      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 300000
+
+      # ==================================================
+      # THROUGHPUT Y RENDIMIENTO
+      # ==================================================
+      KAFKA_NUM_NETWORK_THREADS: 3
+      KAFKA_NUM_IO_THREADS: 8
+      KAFKA_SOCKET_SEND_BUFFER_BYTES: 102400
+      KAFKA_SOCKET_RECEIVE_BUFFER_BYTES: 102400
+      KAFKA_MESSAGE_MAX_BYTES: 2097152
+
+      # ==================================================
+      # JVM
+      # ==================================================
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
+
     healthcheck:
-      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:29092"]
+      test: [ "CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:29092" ]
       interval: 10s
       timeout: 10s
       retries: 12
@@ -126,18 +153,45 @@ services:
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-2:29092,PLAINTEXT_HOST://localhost:9093
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      # ==================================================
+      # REPLICACIÓN Y DURABILIDAD
+      # ==================================================
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
-      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
-      KAFKA_LOG_RETENTION_HOURS: 0
-      KAFKA_LOG_RETENTION_MINUTES: 5
-      KAFKA_LOG_RETENTION_BYTES: 52428800
-      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 60000
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+
+      # ==================================================
+      # CONFIGURACIÓN DE PARTICIONES
+      # ==================================================
+      KAFKA_NUM_PARTITIONS: 3
+
+      # ==================================================
+      # POLÍTICAS DE RETENCIÓN
+      # ==================================================
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_RETENTION_BYTES: 536870912
+      KAFKA_LOG_SEGMENT_BYTES: 134217728
+      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 300000
+
+      # ==================================================
+      # THROUGHPUT Y RENDIMIENTO
+      # ==================================================
+      KAFKA_NUM_NETWORK_THREADS: 3
+      KAFKA_NUM_IO_THREADS: 8
+      KAFKA_SOCKET_SEND_BUFFER_BYTES: 102400
+      KAFKA_SOCKET_RECEIVE_BUFFER_BYTES: 102400
+      KAFKA_MESSAGE_MAX_BYTES: 2097152
+
+      # ==================================================
+      # JVM
+      # ==================================================
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
+
     healthcheck:
-      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:29092"]
+      test: [ "CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:29092" ]
       interval: 10s
       timeout: 10s
       retries: 12
@@ -163,18 +217,45 @@ services:
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-3:29092,PLAINTEXT_HOST://localhost:9094
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      # ==================================================
+      # REPLICACIÓN Y DURABILIDAD
+      # ==================================================
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
-      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
-      KAFKA_LOG_RETENTION_HOURS: 0
-      KAFKA_LOG_RETENTION_MINUTES: 5
-      KAFKA_LOG_RETENTION_BYTES: 52428800
-      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 60000
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+
+      # ==================================================
+      # CONFIGURACIÓN DE PARTICIONES
+      # ==================================================
+      KAFKA_NUM_PARTITIONS: 3
+
+      # ==================================================
+      # POLÍTICAS DE RETENCIÓN
+      # ==================================================
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_RETENTION_BYTES: 536870912
+      KAFKA_LOG_SEGMENT_BYTES: 134217728
+      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 300000
+
+      # ==================================================
+      # THROUGHPUT Y RENDIMIENTO
+      # ==================================================
+      KAFKA_NUM_NETWORK_THREADS: 3
+      KAFKA_NUM_IO_THREADS: 8
+      KAFKA_SOCKET_SEND_BUFFER_BYTES: 102400
+      KAFKA_SOCKET_RECEIVE_BUFFER_BYTES: 102400
+      KAFKA_MESSAGE_MAX_BYTES: 2097152
+
+      # ==================================================
+      # JVM
+      # ==================================================
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
+
     healthcheck:
-      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:29092"]
+      test: [ "CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:29092" ]
       interval: 10s
       timeout: 10s
       retries: 12
@@ -557,8 +638,6 @@ services:
     networks:
       - pedidos360-network
 
-# ==================================================
-  # ==================================================
   # RABBITMQ ADMIN - ADMINISTRACIÓN CENTRALIZADA
   # ==================================================
   ms-rabbitmq-admin:
@@ -588,6 +667,36 @@ services:
     networks:
       - pedidos360-network
 
+  # ==================================================
+  # KAFKA ADMIN - ADMINISTRACIÓN CENTRALIZADA
+  # ==================================================
+  ms-kafka-admin:
+    build:
+      context: ./ms-kafka-admin
+      dockerfile: Dockerfile
+    container_name: pedidos360-ms-kafka-admin
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: "8084"
+      KAFKA_BOOTSTRAP_SERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${JWT_ISSUER_URI:-http://keycloak:8080/realms/pedidos360}
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: ${JWT_SET_URI:-http://keycloak:8080/realms/pedidos360/protocol/openid-connect/certs}
+      JWT_ROLES_CLAIM: ${JWT_ROLES_CLAIM:-realm_access.roles}
+      JWT_ROLES_PREFIX: ${JWT_ROLES_PREFIX:-ROLE_}
+    ports:
+      - "${KAFKA_ADMIN_HOST_PORT:-8084}:8084"
+    depends_on:
+      keycloak:
+        condition: service_started
+      kafka-1:
+        condition: service_healthy
+      kafka-2:
+        condition: service_healthy
+      kafka-3:
+        condition: service_healthy
+    networks:
+      - pedidos360-network
 # ==================================================
 # VOLÚMENES PERSISTENTES
 volumes:
